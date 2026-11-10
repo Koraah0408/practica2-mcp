@@ -1,0 +1,13 @@
+Actividad D - experimento de version de protocolo (10 nov 2026)
+
+Cambio temporal en cliente_mcp.mjs: protocolVersion: '1999-01-01'
+
+CLIENTE -> SERVIDOR  initialize (id 1)  params.protocolVersion = "1999-01-01"
+SERVIDOR -> CLIENTE  respuesta (id 1)   result.protocolVersion = "2025-11-25"
+                     serverInfo = {"name":"secure-filesystem-server","version":"0.2.0"}
+
+Referencia (ejecucion normal): el cliente propone "2025-06-18" y el servidor responde "2025-06-18".
+Referencia (Inspector 2.13.0):  el cliente propone "2025-11-25" y el servidor responde "2025-11-25".
+
+Despues del experimento se restauro protocolVersion a '2025-06-18' y se volvio a ejecutar el cliente
+(salida/traza.jsonl: 13 mensajes).
