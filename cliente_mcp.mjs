@@ -69,5 +69,21 @@ await solicitar('tools/call', {
   arguments: { path: 'datos' },
 });
 
+// Actividad C: tres solicitudes nuevas.
+// C.1 Una lectura correcta.
+await solicitar('tools/call', {
+  name: 'read_text_file',
+  arguments: { path: 'datos/calificaciones.csv' },
+});
+
+// C.2 Una lectura prohibida: ruta fuera de la carpeta de la practica.
+await solicitar('tools/call', {
+  name: 'read_text_file',
+  arguments: { path: 'C:/Windows/win.ini' },
+});
+
+// C.3 Un metodo que no existe.
+await solicitar('herramientas/inventada', {});
+
 // 5. Al cerrar la entrada del servidor, este termina.
 servidor.stdin.end();
