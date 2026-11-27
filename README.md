@@ -92,6 +92,12 @@ Las capturas son solo de la página del Inspector, sin la barra de direcciones, 
 
 Las líneas sueltas del servidor, como `Secure MCP Filesystem Server running on stdio`, salen por `stderr` y no son mensajes del protocolo.
 
+### Captura de la terminal
+
+El cliente ejecutado con `node cliente_mcp.mjs` (versión final, con la actividad C). Se ocultó su salida normal, que incluye la respuesta larga de `tools/list`, y abajo se resume `salida/traza.jsonl`: los 13 mensajes con su dirección, tipo e `id`. Arriba quedan las dos líneas que el servidor escribe en `stderr`. En la segunda se sustituyó la ruta por `TU_USUARIO`, igual que en la traza.
+
+![Cliente mínimo en la terminal y resumen de la traza](evidencias/03_cliente_terminal.png)
+
 ### La herramienta `list_directory`
 
 Esto dijo el servidor en la respuesta a `tools/list`:
